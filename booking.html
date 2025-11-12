@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Service - Fixoria</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Noto+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-beige': '#F5F1E8',
+                        'rich-brown': '#8B4513',
+                        'terracotta': '#CD853F',
+                        'cream': '#FFF8DC',
+                        'deep-saffron': '#FF9933',
+                        'forest-green': '#228B22',
+                        'warm-gray': '#696969',
+                        'soft-orange': '#FFB366'
+                    },
+                    fontFamily: {
+                        'display': ['Playfair Display', 'serif'],
+                        'body': ['Noto Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #F5F1E8;
+            background-image: url('resources/bg-pattern.png');
+            background-size: 200px 200px;
+            background-repeat: repeat;
+            background-blend-mode: soft-light;
+            background-attachment: fixed;
+        }
+        
+        .booking-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(205, 133, 63, 0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #FF9933 0%, #CD853F 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #CD853F 0%, #8B4513 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 153, 51, 0.3);
+        }
+        
+        .step-indicator {
+            transition: all 0.3s ease;
+        }
+        
+        .step-indicator.active {
+            background-color: #FF9933;
+            color: white;
+        }
+        
+        .step-indicator.completed {
+            background-color: #228B22;
+            color: white;
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .form-input:focus {
+            border-color: #CD853F;
+            box-shadow: 0 0 0 3px rgba(205, 133, 63, 0.1);
+        }
+        
+        .package-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.15);
+        }
+        
+        .package-card.selected {
+            border-color: #FF9933;
+            background-color: rgba(255, 153, 51, 0.05);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #8B4513 0%, #CD853F 50%, #FF9933 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .calendar-day {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .calendar-day:hover {
+            background-color: rgba(205, 133, 63, 0.1);
+        }
+        
+        .calendar-day.selected {
+            background-color: #FF9933;
+            color: white;
+        }
+        
+        .calendar-day.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .time-slot {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .time-slot:hover {
+            background-color: rgba(205, 133, 63, 0.1);
+        }
+        
+        .time-slot.selected {
+            background-color: #FF9933;
+            color: white;
+        }
+        
+        .time-slot.disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="font-body text-rich-brown">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-warm-beige/95 backdrop-blur-md border-b border-terracotta/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <img src="resources/fixoria-logo.png" alt="Fixoria" class="h-8 w-8">
+                    <span class="font-display text-xl font-bold text-gradient">Fixoria</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="hover:text-terracotta transition-colors">Home</a>
+                    <a href="services.html" class="hover:text-terracotta transition-colors">Services</a>
+                    <a href="#" class="hover:text-terracotta transition-colors">How It Works</a>
+                    <a href="dashboard.html" class="hover:text-terracotta transition-colors">Dashboard</a>
+                    <a href="login.html" class="btn-primary text-white px-6 py-2 rounded-full font-medium">Login</a>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-rich-brown hover:text-terracotta">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-16 min-h-screen">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-deep-saffron to-terracotta py-12">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="font-display text-3xl md:text-4xl font-bold text-white mb-2">
+                    Book Your Service
+                </h1>
+                <p class="text-lg text-white/90">
+                    Complete your booking in just a few simple steps
+                </p>
+            </div>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex items-center justify-center space-x-4 mb-12">
+                <div class="step-indicator active w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold border-2 border-current">1</div>
+                <div class="w-16 h-1 bg-warm-gray/30"></div>
+                <div class="step-indicator w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold border-2 border-warm-gray/30 text-warm-gray">2</div>
+                <div class="w-16 h-1 bg-warm-gray/30"></div>
+                <div class="step-indicator w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold border-2 border-warm-gray/30 text-warm-gray">3</div>
+                <div class="w-16 h-1 bg-warm-gray/30"></div>
+                <div class="step-indicator w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold border-2 border-warm-gray/30 text-warm-gray">4</div>
+            </div>
+            
+            <div class="text-center mb-8">
+                <h2 id="step-title" class="font-display text-2xl font-semibold text-gradient mb-2">Select Your Package</h2>
+                <p id="step-description" class="text-warm-gray">Choose the package that best fits your project requirements</p>
+            </div>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Main Form -->
+                <div class="lg:col-span-2">
+                    <!-- Step 1: Package Selection -->
+                    <div id="step-1" class="booking-card rounded-2xl p-6 mb-8">
+                        <h3 class="font-display text-xl font-semibold mb-6">Available Packages</h3>
+                        
+                        <div class="space-y-4">
+                            <!-- Basic Package -->
+                            <div class="package-card border-2 border-warm-gray/30 rounded-lg p-6" data-package="basic" data-price="15000">
+                                <div class="flex items-start justify-between mb-4">
+                                    <div>
+                                        <h4 class="font-semibold text-lg text-rich-brown">Basic Package</h4>
+                                        <p class="text-sm text-warm-gray">Perfect for small projects and startups</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-2xl font-bold text-deep-saffron">₹15,000</p>
+                                        <p class="text-xs text-warm-gray">5-7 days delivery</p>
+                                    </div>
+                                </div>
+                                
+                                <ul class="space-y-2 text-sm text-warm-gray mb-4">
+                                    <li class="flex items-center">
+                                        <svg class="w-4 h-4 text-forest-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        5-page responsive website
+                                    </li>
+                                    <li class="flex items-center">
+                                        <svg class="w-4 h-4 text-forest-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        Mobile-responsive design
+                                    </li>
+                                    <li class="flex items-center">
+                                        <svg class="w-4 h-4 text-forest-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        Basic SEO setup
+                                    </li>
+                                    <li class="flex items-center">
+                                        <svg class="w-4 h-4 text-forest-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        2 revisions included
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Standard Package -->
+                            <div class="package-card border-2 border-warm-gray/30 rounded-lg p-6 selected" data-package="standard" data-price="25000">
+                                <div class="absolute -top-3 left-6">
+                                    <span class="bg-deep-saffron text-white px-3 py-1 rounded-full text-xs font-semibold">Most Popular</span>
+                                </div>
+                                
+                                <div class="flex items-start justify-between mb-4">
+                                    <div>
+                                        <h4 class="font-semibold text-lg text-rich-brown">Standard Package</h4>
+                                        <p class="text-sm text-warm-gray">Ideal for growing businesses</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-2xl font-bold text-deep-saffron">₹25,000</p>
+                                        <p class="text-xs text-warm-gray">7-10 days delivery</p>
+                                    </div>
+                                </div>
+                                
+                                <ul class="space-y-2 text-sm text-warm-gray mb-4">
+                                    <li class="flex items-center">
+                                        <svg class="w-4 h-4 text-forest-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        10-page responsive website
+                                    </li>
+                                    <li class="flex items-center">
+                                        <svg class="w-4 h-4 text-forest-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        CMS integration (WordPress)
+                                    </li>
+                                    <li class="flex items-center">
+                                        <svg class="w-4 h-4 text-forest-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        Advanced SEO & analytics
+                                    </li>
+                                    <li class="flex items-center">
+                                        <svg class="w-4 h-4 text-forest-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        5 revisions included
+                                    </li>
+                                    <li class="flex items-center">
+                                        <svg class="w-4 h-4 text-forest-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        30 days support
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <!-- Premium Package -->
+                            <div class="package-card border-2 border-warm-gray/30 rounded-lg p-6" data-package="premium" data-price="40000">
+                                <div class="flex items-start justify-between mb-4">
+                                    <div>
+                                        <h4 class="font-semibold text-lg text-rich-brown">Premium Package</h4>
+                                        <p class="text-sm text-warm-gray">Complete solution for enterprises</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-2xl font-bold text-deep-saffron">₹40,000</p>
+                                        <p class="text-xs text-warm-gray">10-15 days delivery</p>
+                                    </div>
+                                </div>
+                                
+                                <ul class="space-y-2 text-sm text-warm-gray mb-4">
+                                    <li class="flex items-center">
+                                        <svg class="w-4 h-4 text-forest-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        Unlimited pages website
+                                    </li>
+                                    <li class="flex items-center">
+                                        <svg class="w-4 h-4 text-forest-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        Custom features & integrations
+                                    </li>
+                                    <li class="flex items-center">
+                                        <svg class="w-4 h-4 text-forest-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        E-commerce functionality
+                                    </li>
+                                    <li class="flex items-center">
+                                        <svg class="w-4 h-4 text-forest-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        Premium SEO & marketing
+                                    </li>
+                                    <li class="flex items-center">
+                                        <svg class="w-4 h-4 text-forest-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        Unlimited revisions
+                                    </li>
+                                    <li class="flex items-center">
+                                        <svg class="w-4 h-4 text-forest-green mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        90 days premium support
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <button id="next-step-1" class="btn-primary w-full text-white py-3 rounded-lg font-semibold hover:scale-105 transition-transform">
+                            Continue to Schedule
+                        </button>
+                    </div>
+
+                    <!-- Step 2: Schedule Selection -->
+                    <div id="step-2" class="booking-card rounded-2xl p-6 mb-8 hidden">
+                        <h3 class="font-display text-xl font-semibold mb-6">Select Date & Time</h3>
+                        
+                        <!-- Calendar -->
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-rich-brown mb-4">Choose a Date</h4>
+                            <div class="bg-cream/30 rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-4">
+                                    <button id="prev-month" class="p-2 hover:bg-white rounded-lg transition-colors">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                                        </svg>
+                                    </button>
+                                    <h5 id="calendar-month" class="font-semibold text-rich-brown">December 2024</h5>
+                                    <button id="next-month" class="p-2 hover:bg-white rounded-lg transition-colors">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                                
+                                <div class="grid grid-cols-7 gap-1 mb-2">
+                                    <div class="text-center text-sm font-medium text-warm-gray py-2">Sun</div>
+                                    <div class="text-center text-sm font-medium text-warm-gray py-2">Mon</div>
+                                    <div class="text-center text-sm font-medium text-warm-gray py-2">Tue</div>
+                                    <div class="text-center text-sm font-medium text-warm-gray py-2">Wed</div>
+                                    <div class="text-center text-sm font-medium text-warm-gray py-2">Thu</div>
+                                    <div class="text-center text-sm font-medium text-warm-gray py-2">Fri</div>
+                                    <div class="text-center text-sm font-medium text-warm-gray py-2">Sat</div>
+                                </div>
+                                
+                                <div id="calendar-grid" class="grid grid-cols-7 gap-1">
+                                    <!-- Calendar days will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Time Slots -->
+                        <div class="mb-6">
+                            <h4 class="font-semibold text-rich-brown mb-4">Available Time Slots</h4>
+                            <div id="time-slots" class="grid grid-cols-3 sm:grid-cols-4 gap-3">
+                                <!-- Time slots will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-4">
+                            <button id="back-step-2" class="flex-1 border border-warm-gray/30 text-warm-gray py-3 rounded-lg font-semibold hover:bg-cream/50 transition-colors">
+                                Back
+                            </button>
+                            <button id="next-step-2" class="flex-1 btn-primary text-white py-3 rounded-lg font-semibold hover:scale-105 transition-transform" disabled>
+                                Continue to Details
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Project Details -->
+                    <div id="step-3" class="booking-card rounded-2xl p-6 mb-8 hidden">
+                        <h3 class="font-display text-xl font-semibold mb-6">Project Details</h3>
+                        
+                        <form id="project-details-form" class="space-y-6">
+                            <div>
+                                <label for="project-title" class="block text-sm font-semibold text-rich-brown mb-2">
+                                    Project Title
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="project-title" 
+                                    name="projectTitle"
+                                    class="form-input w-full px-4 py-3 rounded-lg border border-warm-gray/30 focus:outline-none"
+                                    placeholder="Enter a title for your project"
+                                    required
+                                >
+                            </div>
+                            
+                            <div>
+                                <label for="project-description" class="block text-sm font-semibold text-rich-brown mb-2">
+                                    Project Description
+                                </label>
+                                <textarea 
+                                    id="project-description" 
+                                    name="projectDescription"
+                                    rows="4"
+                                    class="form-input w-full px-4 py-3 rounded-lg border border-warm-gray/30 focus:outline-none resize-none"
+                                    placeholder="Describe your project requirements in detail..."
+                                    required
+                                ></textarea>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="project-category" class="block text-sm font-semibold text-rich-brown mb-2">
+                                        Project Category
+                                    </label>
+                                    <select 
+                                        id="project-category" 
+                                        name="projectCategory"
+                                        class="form-input w-full px-4 py-3 rounded-lg border border-warm-gray/30 focus:outline-none"
+                                        required
+                                    >
+                                        <option value="">Select category</option>
+                                        <option value="business">Business Website</option>
+                                        <option value="ecommerce">E-commerce</option>
+                                        <option value="portfolio">Portfolio</option>
+                                        <option value="blog">Blog</option>
+                                        <option value="landing">Landing Page</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label for="project-budget" class="block text-sm font-semibold text-rich-brown mb-2">
+                                        Budget Range
+                                    </label>
+                                    <select 
+                                        id="project-budget" 
+                                        name="projectBudget"
+                                        class="form-input w-full px-4 py-3 rounded-lg border border-warm-gray/30 focus:outline-none"
+                                        required
+                                    >
+                                        <option value="">Select budget</option>
+                                        <option value="15000-25000">₹15,000 - ₹25,000</option>
+                                        <option value="25000-50000">₹25,000 - ₹50,000</option>
+                                        <option value="50000-100000">₹50,000 - ₹1,00,000</option>
+                                        <option value="100000+">₹1,00,000+</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="special-requirements" class="block text-sm font-semibold text-rich-brown mb-2">
+                                    Special Requirements (Optional)
+                                </label>
+                                <textarea 
+                                    id="special-requirements" 
+                                    name="specialRequirements"
+                                    rows="3"
+                                    class="form-input w-full px-4 py-3 rounded-lg border border-warm-gray/30 focus:outline-none resize-none"
+                                    placeholder="Any specific requirements, preferences, or additional notes..."
+                                ></textarea>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-semibold text-rich-brown mb-2">
+                                    File Attachments (Optional)
+                                </label>
+                                <div class="border-2 border-dashed border-warm-gray/30 rounded-lg p-6 text-center hover:border-terracotta/50 transition-colors">
+                                    <svg class="w-12 h-12 text-warm-gray mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                                    </svg>
+                                    <p class="text-warm-gray mb-2">Drop files here or click to upload</p>
+                                    <p class="text-xs text-warm-gray">PDF, DOC, JPG, PNG up to 10MB</p>
+                                    <input type="file" id="file-upload" class="hidden" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+                                    <button type="button" onclick="document.getElementById('file-upload').click()" class="mt-2 px-4 py-2 border border-terracotta text-terracotta rounded-lg text-sm hover:bg-terracotta hover:text-white transition-all">
+                                        Choose Files
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                        
+                        <div class="flex space-x-4 mt-6">
+                            <button id="back-step-3" class="flex-1 border border-warm-gray/30 text-warm-gray py-3 rounded-lg font-semibold hover:bg-cream/50 transition-colors">
+                                Back
+                            </button>
+                            <button id="next-step-3" class="flex-1 btn-primary text-white py-3 rounded-lg font-semibold hover:scale-105 transition-transform">
+                                Continue to Payment
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Payment -->
+                    <div id="step-4" class="booking-card rounded-2xl p-6 mb-8 hidden">
+                        <h3 class="font-display text-xl font-semibold mb-6">Payment Details</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <h4 class="font-semibold text-rich-brown mb-4">Payment Method</h4>
+                                <div class="space-y-3">
+                                    <label class="flex items-center p-4 border border-warm-gray/30 rounded-lg cursor-pointer hover:bg-cream/30 transition-colors">
+                                        <input type="radio" name="payment-method" value="upi" class="text-deep-saffron focus:ring-deep-saffron" checked>
+                                        <div class="ml-3 flex items-center">
+                                            <svg class="w-5 h-5 mr-2 text-deep-saffron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                                            </svg>
+                                            <span>UPI Payment</span>
+                                        </div>
+                                    </label>
+                                    
+                                    <label class="flex items-center p-4 border border-warm-gray/30 rounded-lg cursor-pointer hover:bg-cream/30 transition-colors">
+                                        <input type="radio" name="payment-method" value="card" class="text-deep-saffron focus:ring-deep-saffron">
+                                        <div class="ml-3 flex items-center">
+                                            <svg class="w-5 h-5 mr-2 text-deep-saffron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                                            </svg>
+                                            <span>Credit/Debit Card</span>
+                                        </div>
+                                    </label>
+                                    
+                                    <label class="flex items-center p-4 border border-warm-gray/30 rounded-lg cursor-pointer hover:bg-cream/30 transition-colors">
+                                        <input type="radio" name="payment-method" value="netbanking" class="text-deep-saffron focus:ring-deep-saffron">
+                                        <div class="ml-3 flex items-center">
+                                            <svg class="w-5 h-5 mr-2 text-deep-saffron" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                            </svg>
+                                            <span>Net Banking</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-semibold text-rich-brown mb-4">Order Summary</h4>
+                                <div class="bg-cream/30 rounded-lg p-4 space-y-3">
+                                    <div class="flex justify-between">
+                                        <span class="text-warm-gray">Service Package</span>
+                                        <span id="summary-package" class="font-medium">Standard Package</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-warm-gray">Scheduled Date</span>
+                                        <span id="summary-date" class="font-medium">Dec 15, 2024</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-warm-gray">Scheduled Time</span>
+                                        <span id="summary-time" class="font-medium">10:00 AM</span>
+                                    </div>
+                                    <div class="border-t border-warm-gray/30 pt-3">
+                                        <div class="flex justify-between">
+                                            <span class="text-warm-gray">Subtotal</span>
+                                            <span id="summary-subtotal" class="font-medium">₹25,000</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-warm-gray">Platform Fee (5%)</span>
+                                            <span class="font-medium">₹1,250</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-warm-gray">GST (18%)</span>
+                                            <span class="font-medium">₹4,725</span>
+                                        </div>
+                                    </div>
+                                    <div class="border-t border-warm-gray/30 pt-3">
+                                        <div class="flex justify-between text-lg font-bold text-deep-saffron">
+                                            <span>Total Amount</span>
+                                            <span id="summary-total">₹30,975</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-forest-green/10 border border-forest-green/30 rounded-lg p-4 mb-6">
+                            <div class="flex items-start">
+                                <svg class="w-5 h-5 text-forest-green mr-3 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                </svg>
+                                <div>
+                                    <h5 class="font-semibold text-forest-green mb-1">Secure Payment Guarantee</h5>
+                                    <p class="text-sm text-forest-green/80">Your payment is held in escrow and only released to the freelancer after project completion and your approval.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-4">
+                            <button id="back-step-4" class="flex-1 border border-warm-gray/30 text-warm-gray py-3 rounded-lg font-semibold hover:bg-cream/50 transition-colors">
+                                Back
+                            </button>
+                            <button id="confirm-booking" class="flex-1 btn-primary text-white py-3 rounded-lg font-semibold hover:scale-105 transition-transform">
+                                Confirm & Pay ₹30,975
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="lg:col-span-1">
+                    <!-- Freelancer Info -->
+                    <div class="booking-card rounded-2xl p-6 mb-6">
+                        <h3 class="font-display text-lg font-semibold mb-4">Freelancer Details</h3>
+                        
+                        <div class="flex items-center space-x-4 mb-4">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop&crop=face" alt="Rajesh Kumar" class="w-12 h-12 rounded-full">
+                            <div>
+                                <h4 class="font-semibold text-rich-brown">Rajesh Kumar</h4>
+                                <p class="text-sm text-warm-gray">Web Developer</p>
+                                <div class="flex items-center mt-1">
+                                    <span class="text-deep-saffron text-sm">★★★★★</span>
+                                    <span class="text-xs text-warm-gray ml-1">4.9 (127 reviews)</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-warm-gray">Location:</span>
+                                <span class="font-medium">Mumbai, India</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-warm-gray">Response Time:</span>
+                                <span class="font-medium">Within 2 hours</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-warm-gray">Completed Projects:</span>
+                                <span class="font-medium">89</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-warm-gray">Success Rate:</span>
+                                <span class="font-medium text-forest-green">98%</span>
+                            </div>
+                        </div>
+                        
+                        <button class="w-full mt-4 border border-terracotta text-terracotta py-2 rounded-lg text-sm font-medium hover:bg-terracotta hover:text-white transition-all">
+                            Contact Freelancer
+                        </button>
+                    </div>
+                    
+                    <!-- Service Summary -->
+                    <div class="booking-card rounded-2xl p-6">
+                        <h3 class="font-display text-lg font-semibold mb-4">Service Summary</h3>
+                        
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-warm-gray">Service:</span>
+                                <span class="font-medium">Professional Website Development</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-warm-gray">Category:</span>
+                                <span class="font-medium">Web Development</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-warm-gray">Delivery Time:</span>
+                                <span class="font-medium">7-10 days</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-warm-gray">Revisions:</span>
+                                <span class="font-medium">5 included</span>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-warm-gray/30 mt-4 pt-4">
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold text-rich-brown">Total Amount:</span>
+                                <span id="sidebar-total" class="text-xl font-bold text-deep-saffron">₹25,000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let selectedPackage = 'standard';
+        let selectedDate = null;
+        let selectedTime = null;
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initBookingFlow();
+            generateCalendar();
+            generateTimeSlots();
+        });
+
+        function initBookingFlow() {
+            // Package selection
+            document.querySelectorAll('.package-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    document.querySelectorAll('.package-card').forEach(c => c.classList.remove('selected'));
+                    this.classList.add('selected');
+                    selectedPackage = this.dataset.package;
+                    updatePricing();
+                });
+            });
+
+            // Step navigation
+            document.getElementById('next-step-1').addEventListener('click', () => goToStep(2));
+            document.getElementById('back-step-2').addEventListener('click', () => goToStep(1));
+            document.getElementById('next-step-2').addEventListener('click', () => goToStep(3));
+            document.getElementById('back-step-3').addEventListener('click', () => goToStep(2));
+            document.getElementById('next-step-3').addEventListener('click', () => goToStep(4));
+            document.getElementById('back-step-4').addEventListener('click', () => goToStep(3));
+            document.getElementById('confirm-booking').addEventListener('click', confirmBooking);
+
+            // Calendar navigation
+            document.getElementById('prev-month').addEventListener('click', () => {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                generateCalendar();
+            });
+
+            document.getElementById('next-month').addEventListener('click', () => {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                generateCalendar();
+            });
+
+            // Form validation
+            document.getElementById('project-details-form').addEventListener('input', validateStep3);
+        }
+
+        function goToStep(step) {
+            // Hide current step
+            document.getElementById(`step-${currentStep}`).classList.add('hidden');
+            
+            // Show new step
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+            
+            // Update step indicators
+            updateStepIndicators(step);
+            
+            // Update step content
+            updateStepContent(step);
+            
+            // Animate step transition
+            anime({
+                targets: `#step-${step}`,
+                opacity: [0, 1],
+                translateY: [20, 0],
+                duration: 400,
+                easing: 'easeOutQuart'
+            });
+            
+            currentStep = step;
+        }
+
+        function updateStepIndicators(step) {
+            for (let i = 1; i <= 4; i++) {
+                const indicator = document.querySelectorAll('.step-indicator')[i - 1];
+                indicator.classList.remove('active', 'completed');
+                
+                if (i < step) {
+                    indicator.classList.add('completed');
+                } else if (i === step) {
+                    indicator.classList.add('active');
+                }
+            }
+        }
+
+        function updateStepContent(step) {
+            const titles = {
+                1: 'Select Your Package',
+                2: 'Select Date & Time',
+                3: 'Project Details',
+                4: 'Payment Details'
+            };
+            
+            const descriptions = {
+                1: 'Choose the package that best fits your project requirements',
+                2: 'Schedule when you want the work to begin',
+                3: 'Provide details about your project requirements',
+                4: 'Review your order and complete payment'
+            };
+            
+            document.getElementById('step-title').textContent = titles[step];
+            document.getElementById('step-description').textContent = descriptions[step];
+        }
+
+        function updatePricing() {
+            const packagePrices = {
+                basic: 15000,
+                standard: 25000,
+                premium: 40000
+            };
+            
+            const price = packagePrices[selectedPackage];
+            const platformFee = price * 0.05;
+            const gst = (price + platformFee) * 0.18;
+            const total = price + platformFee + gst;
+            
+            // Update sidebar
+            document.getElementById('sidebar-total').textContent = `₹${price.toLocaleString()}`;
+            
+            // Update order summary
+            document.getElementById('summary-subtotal').textContent = `₹${price.toLocaleString()}`;
+            document.getElementById('summary-total').textContent = `₹${total.toLocaleString()}`;
+            document.getElementById('confirm-booking').textContent = `Confirm & Pay ₹${total.toLocaleString()}`;
+        }
+
+        function generateCalendar() {
+            const monthNames = [
+                'January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'
+            ];
+            
+            document.getElementById('calendar-month').textContent = `${monthNames[currentMonth]} ${currentYear}`;
+            
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const today = new Date();
+            
+            const grid = document.getElementById('calendar-grid');
+            grid.innerHTML = '';
+            
+            // Empty cells for days before the first day of the month
+            for (let i = 0; i < firstDay; i++) {
+                const emptyDay = document.createElement('div');
+                grid.appendChild(emptyDay);
+            }
+            
+            // Days of the month
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day w-10 h-10 flex items-center justify-center text-sm rounded-lg';
+                dayElement.textContent = day;
+                
+                const dayDate = new Date(currentYear, currentMonth, day);
+                
+                // Disable past dates
+                if (dayDate < today) {
+                    dayElement.classList.add('disabled');
+                } else {
+                    dayElement.addEventListener('click', () => selectDate(day, dayElement));
+                }
+                
+                grid.appendChild(dayElement);
+            }
+        }
+
+        function selectDate(day, element) {
+            // Remove previous selection
+            document.querySelectorAll('.calendar-day.selected').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            // Select new date
+            element.classList.add('selected');
+            selectedDate = new Date(currentYear, currentMonth, day);
+            
+            // Enable next button if time is also selected
+            updateStep2Button();
+        }
+
+        function generateTimeSlots() {
+            const timeSlots = [
+                '09:00', '10:00', '11:00', '12:00',
+                '14:00', '15:00', '16:00', '17:00',
+                '18:00', '19:00', '20:00', '21:00'
+            ];
+            
+            const container = document.getElementById('time-slots');
+            container.innerHTML = '';
+            
+            timeSlots.forEach(time => {
+                const slot = document.createElement('div');
+                slot.className = 'time-slot p-3 border border-warm-gray/30 rounded-lg text-center text-sm font-medium';
+                slot.textContent = time;
+                slot.addEventListener('click', () => selectTime(time, slot));
+                container.appendChild(slot);
+            });
+        }
+
+        function selectTime(time, element) {
+            // Remove previous selection
+            document.querySelectorAll('.time-slot.selected').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            // Select new time
+            element.classList.add('selected');
+            selectedTime = time;
+            
+            // Enable next button if date is also selected
+            updateStep2Button();
+        }
+
+        function updateStep2Button() {
+            const nextButton = document.getElementById('next-step-2');
+            if (selectedDate && selectedTime) {
+                nextButton.disabled = false;
+                nextButton.classList.remove('opacity-50', 'cursor-not-allowed');
+            } else {
+                nextButton.disabled = true;
+                nextButton.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        function validateStep3() {
+            const form = document.getElementById('project-details-form');
+            const requiredFields = form.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    isValid = false;
+                }
+            });
+            
+            const nextButton = document.getElementById('next-step-3');
+            if (isValid) {
+                nextButton.disabled = false;
+                nextButton.classList.remove('opacity-50', 'cursor-not-allowed');
+            } else {
+                nextButton.disabled = true;
+                nextButton.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        function confirmBooking() {
+            const button = document.getElementById('confirm-booking');
+            
+            // Show loading state
+            button.disabled = true;
+            button.innerHTML = `
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white inline" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Processing Payment...
+            `;
+            
+            // Simulate payment processing
+            setTimeout(() => {
+                showNotification('Booking confirmed successfully! You will receive a confirmation email shortly.', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+            }, 3000);
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm transform translate-x-full transition-transform duration-300`;
+            
+            switch(type) {
+                case 'success':
+                    notification.classList.add('bg-forest-green', 'text-white');
+                    break;
+                case 'error':
+                    notification.classList.add('bg-red-500', 'text-white');
+                    break;
+                case 'warning':
+                    notification.classList.add('bg-deep-saffron', 'text-white');
+                    break;
+                default:
+                    notification.classList.add('bg-blue-500', 'text-white');
+            }
+            
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <span class="flex-1">${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-4 text-white hover:text-gray-200">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full');
+            }, 100);
+            
+            setTimeout(() => {
+                notification.classList.add('translate-x-full');
+                setTimeout(() => notification.remove(), 300);
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

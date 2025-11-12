@@ -1,0 +1,171 @@
+[
+  {
+    "id": 1,
+    "freelancerId": 1,
+    "title": "Professional Website Development",
+    "category": "Web Development",
+    "description": "Full-stack web development with modern technologies including React, Node.js, and MongoDB. I create responsive, SEO-friendly websites that drive results.",
+    "packages": {
+      "basic": {
+        "name": "Basic Package",
+        "price": 15000,
+        "deliveryDays": 7,
+        "revisions": 2,
+        "features": ["5-page responsive website", "Mobile-responsive design", "Basic SEO setup", "2 revisions included"]
+      },
+      "standard": {
+        "name": "Standard Package",
+        "price": 25000,
+        "deliveryDays": 10,
+        "revisions": 5,
+        "features": ["10-page responsive website", "CMS integration (WordPress)", "Advanced SEO & analytics", "5 revisions included", "30 days support"]
+      },
+      "premium": {
+        "name": "Premium Package",
+        "price": 40000,
+        "deliveryDays": 15,
+        "revisions": -1,
+        "features": ["Unlimited pages website", "Custom features & integrations", "E-commerce functionality", "Premium SEO & marketing", "Unlimited revisions", "90 days premium support"]
+      }
+    },
+    "skills": ["React", "Node.js", "MongoDB", "JavaScript", "HTML/CSS", "WordPress"],
+    "portfolio": [
+      "https://images.unsplash.com/photo-1547658719-da2d51169166?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a62d?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop"
+    ],
+    "rating": 4.9,
+    "totalReviews": 127,
+    "totalOrders": 89,
+    "responseTime": "2 hours",
+    "availability": "Available",
+    "createdAt": "2022-03-20",
+    "updatedAt": "2024-12-01"
+  },
+  {
+    "id": 2,
+    "freelancerId": 3,
+    "title": "Digital Marketing Strategy & Implementation",
+    "category": "Digital Marketing",
+    "description": "Complete digital marketing solutions including SEO, SEM, social media marketing, and content strategy. I help businesses grow their online presence and drive conversions.",
+    "packages": {
+      "basic": {
+        "name": "Starter Package",
+        "price": 12000,
+        "deliveryDays": 14,
+        "revisions": 2,
+        "features": ["SEO audit & optimization", "Social media setup", "Content calendar (1 month)", "Basic analytics setup"]
+      },
+      "standard": {
+        "name": "Growth Package",
+        "price": 25000,
+        "deliveryDays": 21,
+        "revisions": 3,
+        "features": ["Complete SEO strategy", "Google Ads campaign", "Social media management (3 months)", "Content marketing plan", "Monthly reporting"]
+      },
+      "premium": {
+        "name": "Enterprise Package",
+        "price": 45000,
+        "deliveryDays": 30,
+        "revisions": -1,
+        "features": ["Full digital marketing strategy", "Multi-platform campaigns", "Advanced analytics & tracking", "Conversion optimization", "6 months management", "Dedicated account manager"]
+      }
+    },
+    "skills": ["SEO", "Google Ads", "Social Media Marketing", "Content Marketing", "Analytics"],
+    "portfolio": [
+      "https://images.unsplash.com/photo-1556742049-0cfed4f6a62d?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop"
+    ],
+    "rating": 4.7,
+    "totalReviews": 156,
+    "totalOrders": 67,
+    "responseTime": "1 hour",
+    "availability": "Available",
+    "createdAt": "2022-08-15",
+    "updatedAt": "2024-12-01"
+  },
+  {
+    "id": 3,
+    "freelancerId": 4,
+    "title": "Premium Content Writing & SEO Services",
+    "category": "Content Writing",
+    "description": "High-quality content writing services with SEO optimization. I create engaging blog posts, articles, website content, and marketing copy that ranks and converts.",
+    "packages": {
+      "basic": {
+        "name": "Blog Posts",
+        "price": 3000,
+        "deliveryDays": 3,
+        "revisions": 2,
+        "features": ["5 blog posts (1000 words each)", "SEO optimization", "Keyword research", "Plagiarism-free content"]
+      },
+      "standard": {
+        "name": "Content Package",
+        "price": 8000,
+        "deliveryDays": 7,
+        "revisions": 3,
+        "features": ["15 blog posts", "Website content (5 pages)", "Social media content", "SEO strategy", "Content calendar"]
+      },
+      "premium": {
+        "name": "Complete Content Solution",
+        "price": 15000,
+        "deliveryDays": 14,
+        "revisions": -1,
+        "features": ["30 blog posts", "Complete website content", "Email campaigns", "Social media strategy", "Monthly content planning", "Analytics & optimization"]
+      }
+    },
+    "skills": ["Content Writing", "SEO Writing", "Blog Writing", "Copywriting", "Content Strategy"],
+    "portfolio": [
+      "https://images.unsplash.com/photo-1486312338219-ce552d3b7f65?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=600&fit=crop"
+    ],
+    "rating": 4.8,
+    "totalReviews": 203,
+    "totalOrders": 145,
+    "responseTime": "30 minutes",
+    "availability": "Available",
+    "createdAt": "2023-02-28",
+    "updatedAt": "2024-12-01"
+  },
+  {
+    "id": 4,
+    "freelancerId": 5,
+    "title": "Cross-Platform Mobile App Development",
+    "category": "Mobile Development",
+    "description": "Professional mobile app development using React Native and Flutter. I create high-performance, cross-platform mobile applications for iOS and Android with native-like experience.",
+    "packages": {
+      "basic": {
+        "name": "MVP App",
+        "price": 25000,
+        "deliveryDays": 21,
+        "revisions": 2,
+        "features": ["Basic app with 5 screens", "React Native development", "iOS & Android builds", "Basic UI/UX", "App store submission"]
+      },
+      "standard": {
+        "name": "Feature-Rich App",
+        "price": 50000,
+        "deliveryDays": 35,
+        "revisions": 3,
+        "features": ["App with 15+ screens", "Advanced features", "API integration", "Push notifications", "In-app purchases", "Analytics integration"]
+      },
+      "premium": {
+        "name": "Enterprise App",
+        "price": 100000,
+        "deliveryDays": 60,
+        "revisions": -1,
+        "features": ["Complete app solution", "Custom backend", "Admin panel", "Advanced security", "Scalability optimization", "6 months support"]
+      }
+    },
+    "skills": ["React Native", "Flutter", "iOS Development", "Android Development", "Mobile UI/UX"],
+    "portfolio": [
+      "https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=800&h=600&fit=crop"
+    ],
+    "rating": 4.6,
+    "totalReviews": 94,
+    "totalOrders": 56,
+    "responseTime": "4 hours",
+    "availability": "Available",
+    "createdAt": "2021-11-05",
+    "updatedAt": "2024-12-01"
+  }
+]

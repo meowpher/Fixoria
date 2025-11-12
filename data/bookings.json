@@ -1,0 +1,238 @@
+[
+  {
+    "id": 1,
+    "clientId": 2,
+    "freelancerId": 1,
+    "serviceId": 1,
+    "packageType": "standard",
+    "title": "E-commerce Website for Fashion Store",
+    "description": "Need a modern e-commerce website for my fashion retail business with payment integration and inventory management.",
+    "budget": 25000,
+    "status": "in_progress",
+    "startDate": "2024-12-01",
+    "dueDate": "2024-12-15",
+    "completedDate": null,
+    "paymentStatus": "escrow",
+    "paymentMethod": "upi",
+    "totalAmount": 29500,
+    "platformFee": 1250,
+    "gst": 3250,
+    "messages": [
+      {
+        "id": 1,
+        "senderId": 2,
+        "message": "Hi Priya, I'm looking for a professional e-commerce website for my fashion store. Can you help?",
+        "timestamp": "2024-12-01T10:00:00Z"
+      },
+      {
+        "id": 2,
+        "senderId": 1,
+        "message": "Hello Rajesh! I'd be happy to help you with your fashion store website. I have experience with e-commerce projects. Could you share more details about your requirements?",
+        "timestamp": "2024-12-01T10:30:00Z"
+      },
+      {
+        "id": 3,
+        "senderId": 2,
+        "message": "I need a modern design with mobile responsiveness, payment gateway integration, and inventory management. Around 50 products initially.",
+        "timestamp": "2024-12-01T11:00:00Z"
+      },
+      {
+        "id": 4,
+        "senderId": 1,
+        "message": "Perfect! I can create a feature-rich e-commerce site with all those requirements. I'll use React for frontend and Node.js for backend with MongoDB. Timeline would be 2 weeks.",
+        "timestamp": "2024-12-01T11:30:00Z"
+      }
+    ],
+    "milestones": [
+      {
+        "id": 1,
+        "title": "Design Approval",
+        "description": "Website design mockups and wireframes",
+        "status": "completed",
+        "dueDate": "2024-12-03",
+        "completedDate": "2024-12-02"
+      },
+      {
+        "id": 2,
+        "title": "Frontend Development",
+        "description": "Homepage and product pages development",
+        "status": "completed",
+        "dueDate": "2024-12-08",
+        "completedDate": "2024-12-07"
+      },
+      {
+        "id": 3,
+        "title": "Backend & Payment Integration",
+        "description": "Admin panel, database, and payment gateway",
+        "status": "in_progress",
+        "dueDate": "2024-12-12",
+        "completedDate": null
+      },
+      {
+        "id": 4,
+        "title": "Testing & Deployment",
+        "description": "Final testing and website deployment",
+        "status": "pending",
+        "dueDate": "2024-12-15",
+        "completedDate": null
+      }
+    ],
+    "files": [
+      {
+        "id": 1,
+        "filename": "design_mockups.pdf",
+        "uploadedBy": 1,
+        "uploadedAt": "2024-12-02T14:00:00Z",
+        "size": "2.5 MB"
+      },
+      {
+        "id": 2,
+        "filename": "requirements_document.pdf",
+        "uploadedBy": 2,
+        "uploadedAt": "2024-12-01T12:00:00Z",
+        "size": "1.8 MB"
+      }
+    ],
+    "createdAt": "2024-12-01T09:00:00Z",
+    "updatedAt": "2024-12-10T10:30:00Z"
+  },
+  {
+    "id": 2,
+    "clientId": 2,
+    "freelancerId": 4,
+    "serviceId": 3,
+    "packageType": "standard",
+    "title": "Blog Content for Tech Startup",
+    "description": "Need 15 high-quality blog posts about AI and machine learning for our tech startup blog.",
+    "budget": 8000,
+    "status": "pending",
+    "startDate": "2024-12-12",
+    "dueDate": "2024-12-26",
+    "completedDate": null,
+    "paymentStatus": "pending",
+    "paymentMethod": "card",
+    "totalAmount": 9440,
+    "platformFee": 400,
+    "gst": 1040,
+    "messages": [
+      {
+        "id": 1,
+        "senderId": 2,
+        "message": "Hi Neha, I need blog content for our AI startup. Can you write about machine learning topics?",
+        "timestamp": "2024-12-09T14:00:00Z"
+      },
+      {
+        "id": 2,
+        "senderId": 4,
+        "message": "Hello! I'd love to work on AI/ML content for your startup. I have experience in technical writing and can make complex topics accessible.",
+        "timestamp": "2024-12-09T14:30:00Z"
+      }
+    ],
+    "milestones": [
+      {
+        "id": 1,
+        "title": "Content Outline",
+        "description": "Blog topics and content outline approval",
+        "status": "pending",
+        "dueDate": "2024-12-13",
+        "completedDate": null
+      },
+      {
+        "id": 2,
+        "title": "First 5 Articles",
+        "description": "Delivery of first 5 blog posts",
+        "status": "pending",
+        "dueDate": "2024-12-18",
+        "completedDate": null
+      },
+      {
+        "id": 3,
+        "title": "Remaining Articles",
+        "description": "Delivery of remaining 10 blog posts",
+        "status": "pending",
+        "dueDate": "2024-12-26",
+        "completedDate": null
+      }
+    ],
+    "files": [],
+    "createdAt": "2024-12-09T13:00:00Z",
+    "updatedAt": "2024-12-09T14:30:00Z"
+  },
+  {
+    "id": 3,
+    "clientId": 2,
+    "freelancerId": 5,
+    "serviceId": 4,
+    "packageType": "basic",
+    "title": "Mobile App UI/UX Design",
+    "description": "Need UI/UX design for a fitness tracking mobile app with modern, clean design.",
+    "budget": 25000,
+    "status": "completed",
+    "startDate": "2024-11-15",
+    "dueDate": "2024-12-01",
+    "completedDate": "2024-11-28",
+    "paymentStatus": "completed",
+    "paymentMethod": "upi",
+    "totalAmount": 29500,
+    "platformFee": 1250,
+    "gst": 3250,
+    "messages": [
+      {
+        "id": 1,
+        "senderId": 2,
+        "message": "Hi Vikram, I need UI/UX design for a fitness app. Can you help?",
+        "timestamp": "2024-11-14T10:00:00Z"
+      },
+      {
+        "id": 2,
+        "senderId": 5,
+        "message": "Hello! I have experience with fitness app designs. Can you share your requirements and target audience?",
+        "timestamp": "2024-11-14T11:00:00Z"
+      }
+    ],
+    "milestones": [
+      {
+        "id": 1,
+        "title": "Wireframes",
+        "description": "Low-fidelity wireframes for all screens",
+        "status": "completed",
+        "dueDate": "2024-11-20",
+        "completedDate": "2024-11-19"
+      },
+      {
+        "id": 2,
+        "title": "UI Design",
+        "description": "High-fidelity UI designs with components",
+        "status": "completed",
+        "dueDate": "2024-11-28",
+        "completedDate": "2024-11-27"
+      },
+      {
+        "id": 3,
+        "title": "Prototype",
+        "description": "Interactive prototype for user testing",
+        "status": "completed",
+        "dueDate": "2024-12-01",
+        "completedDate": "2024-11-28"
+      }
+    ],
+    "files": [
+      {
+        "id": 1,
+        "filename": "fitness_app_designs.fig",
+        "uploadedBy": 5,
+        "uploadedAt": "2024-11-28T16:00:00Z",
+        "size": "15.2 MB"
+      }
+    ],
+    "review": {
+      "clientRating": 5,
+      "clientReview": "Excellent work! Vikram delivered outstanding UI/UX designs for our fitness app. The designs are modern, user-friendly, and exactly what we needed.",
+      "freelancerRating": 5,
+      "freelancerReview": "Great client to work with! Clear requirements and prompt communication. Would love to work again.",
+      "reviewDate": "2024-11-29T10:00:00Z"
+    },
+    "createdAt": "2024-11-14T09:00:00Z",
+    "updatedAt": "2024-11-29T10:00:00Z"
+  }
+]
